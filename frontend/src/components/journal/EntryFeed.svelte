@@ -71,6 +71,7 @@
     type="search"
     class="entry-search"
     placeholder="Search your entries…"
+    aria-label="Search your entries"
     autocomplete="off"
     bind:value={searchInput}
     on:input={(e) => updateSearch((e.target as HTMLInputElement).value)}
@@ -120,7 +121,7 @@
     {#each visibleEntries as [key, e]}
       <div class="entry-card" on:click={() => onEditEntry(key)} role="button" tabindex="0">
         {#if e.photo}
-          <img class="photo-thumb" src={e.photo} alt="" />
+          <img class="photo-thumb" src={e.photo} alt="Journal photo" />
         {:else}
           <div class="photo-placeholder">📝</div>
         {/if}

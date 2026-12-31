@@ -90,12 +90,12 @@
 <section class="page">
   <PageHeader
     title="Settings"
-    subtitle="Personalize the dashboard. Most fields drive the cards & math; the lifestyle inputs stay on this device only."
+    subtitle="Personalize the dashboard. Most fields drive the cards & math; the lifestyle inputs are never put in the URL."
   />
 
   <div class="personalize">
     <div class="personalize-row">
-      <div class="field">
+      <label class="field">
         <span class="field-label">Birthdate</span>
         <input type="date" value={dobDraft ?? $dob} max={today} on:input={onDobInput} class:invalid={dobBad} />
         {#if dobBad}
@@ -103,7 +103,7 @@
             {dobDraft === '' ? 'Birthdate is required.' : 'Pick a real date in the past.'}
           </span>
         {/if}
-      </div>
+      </label>
       <div class="field">
         <span class="field-label">You are</span>
         <div class="sex-toggle">
@@ -116,7 +116,7 @@
     <details class="personalize-section" open>
       <summary>More about you</summary>
       <div class="personalize-row">
-        <div class="field">
+        <label class="field">
           <span class="field-label">Country</span>
           <select bind:value={$country}>
             <option value="">—</option>
@@ -132,8 +132,8 @@
             <option value="MX">Mexico</option>
             <option value="OTHER">Elsewhere</option>
           </select>
-        </div>
-        <div class="field">
+        </label>
+        <label class="field">
           <span class="field-label">Partnership</span>
           <select bind:value={$partnership}>
             <option value="">—</option>
@@ -144,13 +144,13 @@
             <option value="divorced">Divorced</option>
             <option value="widowed">Widowed</option>
           </select>
-        </div>
-        <div class="field">
+        </label>
+        <label class="field">
           <span class="field-label">Children</span>
           <input type="number" value={kidsDraft ?? ($kids || '')} min="0" max="12" placeholder="0" on:input={onKidsInput} class:invalid={kidsBad} />
           {#if kidsBad}<span class="field-error" role="alert">0–12</span>{/if}
-        </div>
-        <div class="field">
+        </label>
+        <label class="field">
           <span class="field-label">Career field</span>
           <select bind:value={$careerField}>
             <option value="">—</option>
@@ -167,10 +167,10 @@
             <option value="entrepreneurship">Entrepreneurship</option>
             <option value="other">Other</option>
           </select>
-        </div>
+        </label>
       </div>
       <div class="personalize-row personalize-free">
-        <div class="field field-wide">
+        <label class="field field-wide">
           <span class="field-label">What you do (in your words)</span>
           <input
             type="text"
@@ -178,8 +178,8 @@
             placeholder="e.g. commercial real estate investor"
             maxlength="120"
           />
-        </div>
-        <div class="field field-wide">
+        </label>
+        <label class="field field-wide">
           <span class="field-label">A meaningful life in ~10 years looks like…</span>
           <textarea
             bind:value={$aspiration}
@@ -187,18 +187,18 @@
             placeholder="A sentence or two — used to personalize your AI suggestions"
             maxlength="400"
           ></textarea>
-        </div>
+        </label>
       </div>
     </details>
 
     <details class="personalize-section" open>
-      <summary>🔒 Private (only on this device)</summary>
+      <summary>🔒 Private lifestyle inputs</summary>
       <div class="personalize-row personalize-private">
         <div class="private-label">
           <span class="lock">🔒</span>
-          <span>Private — saved on this device only, never in your share link</span>
+          <span>Private — saved on this device and, if you sign in, in your own account. Never in the URL.</span>
         </div>
-        <div class="field">
+        <label class="field">
           <span class="field-label">Smoking</span>
           <select bind:value={$smoker}>
             <option value="">—</option>
@@ -206,8 +206,8 @@
             <option value="quit">Quit</option>
             <option value="current">Currently smoke</option>
           </select>
-        </div>
-        <div class="field">
+        </label>
+        <label class="field">
           <span class="field-label">Exercise</span>
           <select bind:value={$exerciseLevel}>
             <option value="">—</option>
@@ -216,17 +216,17 @@
             <option value="regularly">3–5×/week</option>
             <option value="often">5+×/week</option>
           </select>
-        </div>
-        <div class="field">
+        </label>
+        <label class="field">
           <span class="field-label">Sleep hrs</span>
           <input type="number" value={sleepDraft ?? ($sleepHours || '')} min="3" max="14" step="0.5" placeholder="7" on:input={onSleepInput} class:invalid={sleepBad} />
           {#if sleepBad}<span class="field-error" role="alert">3–14 hrs</span>{/if}
-        </div>
-        <div class="field">
+        </label>
+        <label class="field">
           <span class="field-label" title="Average age at death of grandparents/parents who've passed, or current age if living">Family longevity</span>
           <input type="number" value={longevityDraft ?? ($familyLongevity || '')} min="50" max="110" placeholder="—" on:input={onLongevityInput} class:invalid={longevityBad} />
           {#if longevityBad}<span class="field-error" role="alert">50–110</span>{/if}
-        </div>
+        </label>
         <div class="horizon-display" title="Personalized horizon adjusts the 'ahead' stats">
           <div>Your horizon</div>
           <div class="num">{$personalHorizon} <span class="unit">yrs</span></div>
@@ -251,6 +251,14 @@
     </div>
   </div>
 
+  <p class="legal-row">
+    <a href="/privacy.html">Privacy policy</a>
+    <span aria-hidden="true">·</span>
+    <a href="/terms.html">Terms of use</a>
+    <span aria-hidden="true">·</span>
+    <a href="mailto:jonah@yaffogroup.com">Contact</a>
+  </p>
+
   <p class="tour-replay">
     New here, or forgot where things live?
     <button type="button" class="tour-link" on:click={openTour}>Replay the app tour</button>
@@ -258,6 +266,16 @@
 </section>
 
 <style>
+  .legal-row {
+    margin: 22px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+    font-size: 13px;
+    color: var(--ink-dim);
+  }
+  .legal-row a { color: var(--accent-deep); font-weight: 600; text-underline-offset: 2px; }
   .tour-replay {
     margin: 20px 0 0;
     text-align: center;

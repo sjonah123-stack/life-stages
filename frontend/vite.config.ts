@@ -53,6 +53,12 @@ export default defineConfig({
         // Don't cache cross-origin Firebase / OSM tiles. Same-origin only.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: 'index.html',
+        // Real static files (privacy.html, robots.txt, …) must reach the
+        // precache/network, not the app shell.
+        // Extensionless /privacy and /terms are Hosting rewrites (firebase.json).
+        navigateFallbackDenylist: [/^\/(privacy|terms)$/, /^\/[^?]*\.[a-z0-9]+$/i],
+        // The share image is only ever fetched by link-preview crawlers.
+        globIgnores: ['og-image.png'],
         // Make new SW take over immediately on deploy — no need for users to
         // close all tabs or hard-reload to pick up new code. Pairs with
         // `registerType: 'autoUpdate'` above to give invisible auto-updates.

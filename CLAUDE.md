@@ -157,6 +157,15 @@ buffer drafts so invalid values never reach stores. Never silently drop or clamp
   ignored — keep that guard when adding new horizontal-scroll UI. Directional slide lives in
   App.svelte (`slideDirection` + `{#key $currentPage}`).
 
+### Legal pages + SEO statics
+
+`frontend/public/privacy.html` + `terms.html` (+ `legal.css`, a copy of the palette tokens),
+`robots.txt`, `sitemap.xml`, `og-image.png` are plain static files; the SW
+`navigateFallbackDenylist` (vite.config.ts) and the `/privacy` + `/terms` rewrites (firebase.json)
+keep them out of the app shell. **The privacy policy states exact facts** — change sync, backups,
+an AI prompt's inputs, or add a third-party request, and you update `privacy.html` + its date in
+the same commit. Public contact is `jonah@yaffogroup.com` only.
+
 ### Hash router + app tour
 
 Pages live in `lib/router.ts → PAGES`. New page: add to `PAGES` + `PAGE_LABELS` (+ `TAB_PAGES`

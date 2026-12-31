@@ -37,7 +37,8 @@ export const careerField = persisted<CareerField>('career', '', (raw) => raw as 
 export const role = persisted<string>('role', '', str, str);
 export const aspiration = persisted<string>('aspiration', '', str, str);
 
-// Private (localStorage only — never URL or cloud-shareable share-link)
+// Private lifestyle inputs — never in the URL. They DO sync to the user's own
+// cloud doc (see collectStateForCloud), so don't label them device-only in UI.
 export const smoker = persisted<Smoking>('smoker', '', (raw) => raw as Smoking, str);
 export const exerciseLevel = persisted<ExerciseLevel>('exercise', '', (raw) => raw as ExerciseLevel, str);
 export const sleepHours = persisted<number>('sleep', 0, float, floatStr);

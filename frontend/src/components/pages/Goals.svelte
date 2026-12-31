@@ -246,16 +246,16 @@
     </form>
 
     <div class="year-tags">
-      <div class="field">
+      <label class="field">
         <span class="field-label">Best year so far</span>
         <input type="number" value={bestYearDraft ?? ($bestYear || '')} min="0" max={SLIDER_MAX} placeholder="—" on:input={onBestYearInput} class:invalid={bestYearBad} />
         {#if bestYearBad}<span class="field-error" role="alert">0–{SLIDER_MAX}</span>{/if}
-      </div>
-      <div class="field">
+      </label>
+      <label class="field">
         <span class="field-label">Hardest year (you made it)</span>
         <input type="number" value={hardestYearDraft ?? ($hardestYear || '')} min="0" max={SLIDER_MAX} placeholder="—" on:input={onHardestYearInput} class:invalid={hardestYearBad} />
         {#if hardestYearBad}<span class="field-error" role="alert">0–{SLIDER_MAX}</span>{/if}
-      </div>
+      </label>
     </div>
 
     <CalendarExportButton />
