@@ -38,6 +38,13 @@ The steps below need accounts, payments, and store logins, so they're yours to d
 
 ## Do first, either store
 
+- **Privacy policy URL (both stores require it):** `https://life-stages-90806.web.app/privacy.html`
+  (terms: `/terms.html`). Live only after the next `firebase deploy --only hosting`. The store
+  data-safety / privacy-label forms should match it: account info (name, email, user ID), user
+  content (journal, photos), health/fitness and financial info the user types in; used for app
+  functionality only; no ads, no tracking; deletion by email request (no in-app delete yet —
+  Play requires a deletion-request URL, the policy's section 9 serves).
+
 - Take 3–5 phone screenshots (Today, Journal, Budget, Progress) — both stores want them.
 - Write the one-paragraph store description (README's opening paragraph is a good base).
 - Play store also wants a 512×512 icon (have it: `frontend/public/icon-512.png`) and a

@@ -1,7 +1,7 @@
 # Session Summary — life-stages
 
-Last updated: 2026-07-17 — mobile scaling root-cause fix + app-wide field validation
-(local only, not yet deployed). Everything through the guided tour is live on prod.
+Last updated: 2026-12-31 — legal pages, SEO statics, a11y pass (local only, not yet deployed;
+neither is the 2026-07-17 work). Everything through the guided tour is live on prod.
 
 ## Where prod stands
 
@@ -13,6 +13,21 @@ Last updated: 2026-07-17 — mobile scaling root-cause fix + app-wide field vali
 Backend is deployed: 3 Cloud Functions (Node 22), Firestore + Storage rules released. The user
 pushes commits via **GitHub Desktop** (the terminal here has no git auth). Tell them the pending
 commit count each session: `git rev-list --count origin/main..HEAD`.
+
+## Session 2026-12-31 — launch checklist: legal pages, SEO, a11y (NOT yet deployed)
+
+1. **Privacy policy + Terms** at `/privacy.html` and `/terms.html` (static, editorial look),
+   written against the code. Linked from Settings and the welcome screen ("By signing in you
+   agree…"). SW denylist + Hosting rewrites so `/privacy` and `/terms` also resolve.
+2. **SEO/sharing**: meta description, canonical, Open Graph/Twitter tags, 1200×630 `og-image.png`,
+   `robots.txt` (disallows `/legacy.html`), `sitemap.xml`, PNG favicon fallback.
+3. **Accessibility**: every visible form control now has an accessible name (Settings/Goals fields
+   are real `<label>`s), icon-only buttons have `aria-label`, journal photos have alt text.
+4. **Truth fix**: Settings called the lifestyle inputs "only on this device" — they sync to the
+   user's cloud doc. Copy corrected.
+5. **Found, not fixed** — contrast: `--ink-faint` (2.4:1) and `--accent` as text (3.75:1) fail
+   WCAG AA on cream; fixing needs a visible palette change. `deleteJournalPhoto` is never called,
+   so removed photos stay in Storage. No in-app account deletion (policy offers email).
 
 ## Session 2026-07-17 — mobile scaling fixed for real + field validation (NOT yet deployed)
 
@@ -101,6 +116,9 @@ commit count each session: `git rev-list --count origin/main..HEAD`.
 - **AI runs on the Gemini Developer API, not Vertex** (`gemini-3.5-flash`; AI Studio billing).
 
 ## Known gaps / backlog
+
+- **In-app "delete my account"** (doc + snapshots + versions + Storage photos + auth user) —
+  stores increasingly expect it; the privacy policy currently offers deletion by email.
 
 - **App Check enforcement not yet on** — AI calls unprotected from billing abuse until then.
 - **Mobile polish** — audit pages at 375px (hero h1, composer-meta wrap, radar grid).

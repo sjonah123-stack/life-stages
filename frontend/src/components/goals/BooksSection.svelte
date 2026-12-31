@@ -125,7 +125,7 @@
                 {#if b.author}<div class="book-author">{b.author}</div>{/if}
                 {#if b.takeaway}<div class="book-takeaway">"{b.takeaway}"</div>{/if}
               </div>
-              <button class="remove" on:click={() => remove(b.idx)} title="Remove">×</button>
+              <button class="remove" on:click={() => remove(b.idx)} title="Remove" aria-label="Remove book">×</button>
             </div>
           {/each}
         </div>
@@ -139,6 +139,7 @@
         type="text"
         bind:value={titleInput}
         placeholder="Book title"
+        aria-label="Book title"
         maxlength={80}
       />
       <button type="button" class="lookup-btn" on:click={runLookup} disabled={looking}>
@@ -176,12 +177,14 @@
         type="text"
         bind:value={authorInput}
         placeholder="Author (optional)"
+        aria-label="Author (optional)"
         maxlength={60}
       />
       <input
         type="text"
         bind:value={takeawayInput}
         placeholder="One-line takeaway (optional)"
+        aria-label="One-line takeaway (optional)"
         maxlength={120}
       />
       <button type="submit">Add</button>

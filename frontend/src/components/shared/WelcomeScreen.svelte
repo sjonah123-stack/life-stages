@@ -65,6 +65,10 @@
     <div class="welcome-signin">
       <span class="accent">Sign in with Google</span> from the top right to load existing data.
     </div>
+    <p class="welcome-legal">
+      By signing in you agree to the <a href="/terms.html">Terms</a> and
+      <a href="/privacy.html">Privacy policy</a>.
+    </p>
 
   {:else if step === 2}
     <h2 class="wtitle">A little about you</h2>
@@ -287,6 +291,8 @@
     font-weight: 700;
   }
   .welcome-signin { color: var(--ink-dim); font-size: 14px; }
+  .welcome-screen p.welcome-legal { margin: 14px 0 0; font-size: 12.5px; }
+  .welcome-legal a { color: var(--accent-deep); text-underline-offset: 2px; }
   .welcome-signin :global(.accent) { color: var(--accent); font-weight: 600; }
   .accent { color: var(--accent); font-weight: 600; }
 </style>

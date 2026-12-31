@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F4F0E8" />
+  <title>Privacy policy — Your one extraordinary life</title>
+  <meta name="description" content="What Your one extraordinary life stores, where it is kept, what the AI features send to Google, and how to export or delete your data." />
+  <link rel="canonical" href="https://life-stages-90806.web.app/privacy.html" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Your one extraordinary life" />
+  <meta property="og:title" content="Privacy policy — Your one extraordinary life" />
+  <meta property="og:description" content="What Your one extraordinary life stores, where it is kept, what the AI features send to Google, and how to export or delete your data." />
+  <meta property="og:url" content="https://life-stages-90806.web.app/privacy.html" />
+  <meta property="og:image" content="https://life-stages-90806.web.app/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/legal.css" />
+</head>
+<body>
+  <header class="legal-nav">
+    <div class="legal-nav-inner">
+      <a class="brand" href="/"><img src="/icon.svg" alt="" width="28" height="28" />Your Life</a>
+      <nav class="legal-links" aria-label="Legal">
+        <a href="/privacy.html" aria-current="page">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/">Open the app</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">Privacy policy</p>
+    <h1>What happens to what you write here</h1>
+    <p class="updated">Last updated: 31 December 2026</p>
+
+    <div class="summary">
+      <p><strong>The short version.</strong> “Your one extraordinary life” (the “app”, at
+        life-stages-90806.web.app) is a free personal dashboard run by one person, Jonah Smith.</p>
+      <ul>
+        <li>Without signing in, what you enter is saved in your own browser and is not uploaded.</li>
+        <li>If you sign in with Google, your data is also saved to a private record in Google’s
+          Firebase cloud so it follows you between devices.</li>
+        <li>The optional AI features send some of your data to Google’s Gemini API, only when you
+          tap the AI button, and only while signed in.</li>
+        <li>There are no ads, no analytics or tracking scripts, and nothing is sold.</li>
+      </ul>
+    </div>
+
+    <h2>1. Who runs this</h2>
+    <p>The app is operated by Jonah Smith, an individual. For anything about your data, write to
+      <a href="mailto:jonah@yaffogroup.com">jonah@yaffogroup.com</a>.</p>
+
+    <h2>2. What the app stores</h2>
+    <p>Everything below is information you choose to type in. Only your birthdate is required.</p>
+    <ul>
+      <li><strong>About you:</strong> date of birth, sex, country, relationship status, number of
+        children, career field, what you do, and what a meaningful life looks like to you.</li>
+      <li><strong>Lifestyle inputs:</strong> smoking status, exercise level, sleep hours and family
+        longevity, used to estimate your personal horizon.</li>
+      <li><strong>Journal:</strong> entries, moods and any photo you attach.</li>
+      <li><strong>Goals and habits:</strong> milestones, priorities, habits and daily check-offs,
+        books, people, best and hardest years, and your 5&nbsp;Types of Wealth self-assessment answers.</li>
+      <li><strong>Body check-ins:</strong> the weight, sleep and workout minutes you log, with any note.</li>
+      <li><strong>Money:</strong> the income, expense, budget, savings-goal and giving entries you
+        log, including any notes and recipient names you add. The app does not connect to a bank
+        and never sees account or card numbers.</li>
+      <li><strong>If you sign in:</strong> your Google account’s name, email address, profile
+        picture and a Firebase user ID.</li>
+    </ul>
+
+    <h2>3. Where it is stored</h2>
+    <h3>On your device</h3>
+    <p>The app saves your data in your browser’s local storage, under keys beginning with
+      <code>lifeStages.</code>. It is not encrypted there: anyone who can use your browser profile
+      can read it. A service worker also caches the app’s own files so it opens offline.</p>
+    <h3>In the cloud, if you sign in</h3>
+    <p>When you are signed in, the app uploads your data a couple of seconds after each change to
+      Google Firebase:</p>
+    <ul>
+      <li>One Cloud Firestore record per account, stored under your user ID.</li>
+      <li>Journal photos in Cloud Storage for Firebase, in a folder under your user ID.</li>
+      <li><strong>Backups:</strong> the app keeps up to 5 rolling snapshots of that record, and a
+        server function (running in Google’s us-central1 region, in the United States) keeps up to
+        the 20 most recent previous versions, so that a bad save can be undone.</li>
+    </ul>
+    <p>Firebase security rules limit reading and writing of that record, its backups and your
+      photo folder to the account that owns them. Two honest caveats: a synced journal photo is
+      displayed through a long, unguessable link held in your own record, and anyone who had that
+      link could open the photo; and as administrator of the Firebase project I am technically
+      able to access stored data. I do not look at it unless you ask me to help with a problem or
+      the law requires it. The data is not end-to-end encrypted.</p>
+    <p>Google may process and store this data in the United States and other countries where it
+      operates.</p>
+    <h3>What stays on the device even when signed in</h3>
+    <p>AI results, and small bits of app state such as whether you have seen the tour, are kept
+      only in your browser.</p>
+
+    <h2>4. What it is used for</h2>
+    <p>To show you your own dashboard, keep it in sync across your devices, back it up, and, when
+      you ask, generate AI suggestions. It is not used for advertising, profiling or marketing,
+      and it is not sold or shared with anyone other than the service providers listed here.</p>
+
+    <h2>5. AI features</h2>
+    <p>The AI features are optional, only available while signed in, and only run when you tap
+      their button. Each one sends a prompt to Google’s Gemini API (through Firebase AI Logic) and
+      shows you the reply. What each sends:</p>
+    <ul>
+      <li><strong>Goal suggestions:</strong> your age and life stage, what you do or your career
+        field, relationship status, number of children, your 10-year aspiration and priorities,
+        your weakest wealth dimension, the titles of your goals, the names of your habits, your
+        three most recent book titles, and short excerpts (up to 140 characters each) from your
+        four most recent journal entries.</li>
+      <li><strong>Journal insights:</strong> the text of up to 30 of your journal entries.</li>
+      <li><strong>Journaling prompts:</strong> your life stage and the opening 120 characters of up
+        to five entries.</li>
+      <li><strong>Weekly reflection:</strong> your life stage, how many habit check-ins you logged
+        in the last week, your weakest wealth dimension, and the text of your recent journal
+        entries (up to eight).</li>
+      <li><strong>Budget coach:</strong> monthly income and spending totals by category for up to
+        six months, your expected income and budget targets, and the name, target and progress of
+        your first savings goal. Individual transactions, notes and giving recipients are not sent.</li>
+    </ul>
+    <p>Photos, your name and your email address are not put in any prompt. Google processes the
+      prompts under its own terms for the Gemini API; I do not control how long Google keeps them.
+      If you would rather none of this leaves your device, do not use the AI buttons — the rest of
+      the app works without them.</p>
+
+    <h2>6. Other services the app talks to</h2>
+    <ul>
+      <li><strong>Google Firebase</strong> — hosting, sign-in (Firebase Authentication with
+        Google), database, file storage and server functions. As the host, Google receives your IP
+        address and browser details whenever you load the app.</li>
+      <li><strong>Google reCAPTCHA</strong> (through Firebase App Check) — runs when the app loads
+        to check that requests come from the real app and not a script. It sends device and
+        browser signals to Google.</li>
+      <li><strong>Google Fonts</strong> — the typefaces load from Google’s servers, so your IP
+        address reaches Google when a page loads.</li>
+      <li><strong>Open Library</strong> (Internet Archive) — when you tap “Look up” on a book, the
+        title you typed is sent to openlibrary.org, and cover images load from there.</li>
+    </ul>
+    <p>An archived earlier version of the app at <code>/legacy.html</code> is kept for reference
+      only. If you open it, it additionally loads files from unpkg.com, rsms.me and gstatic.com, and its
+      map loads tiles from, and sends place names you type to, OpenStreetMap.</p>
+
+    <h2>7. Cookies and local storage</h2>
+    <p>The app sets no advertising or analytics cookies, which is why there is no cookie banner.
+      It uses browser storage for your data (section 3), and Firebase Authentication stores a
+      sign-in token in your browser to keep you signed in. Google’s sign-in window and reCAPTCHA
+      may set Google’s own cookies for security and abuse prevention.</p>
+
+    <h2>8. How long it is kept</h2>
+    <p>Local data stays until you delete it, clear your browser’s site data, or sign out (signing
+      out clears the app’s data from that device). Cloud data stays until you delete it or ask me
+      to; nothing expires automatically. Something you delete in the app can remain in the backup
+      snapshots and previous versions until later saves push it out, and a photo you remove from
+      an entry can remain in storage until it is replaced or you ask for it to be removed.</p>
+
+    <h2>9. Your choices: export, access and deletion</h2>
+    <ul>
+      <li><strong>Export:</strong> Settings → Your data → “Download backup” gives you a JSON file
+        of everything the app syncs. “Restore from file” loads one back.</li>
+      <li><strong>Correct or delete items:</strong> edit or remove them in the app.</li>
+      <li><strong>Clear a device:</strong> sign out, or clear this site’s data in your browser.</li>
+      <li><strong>Delete your account and everything in the cloud:</strong> there is no in-app
+        button for this yet. Email <a href="mailto:jonah@yaffogroup.com">jonah@yaffogroup.com</a>
+        from the address you sign in with and I will delete your record, its backups, your photos
+        and your sign-in account, and confirm when it is done.</li>
+      <li><strong>Anything else</strong> — a copy of your data, a correction, a question, an
+        objection: email the same address. Depending on where you live you may have legal rights
+        over your data, and I will honour them.</li>
+    </ul>
+
+    <h2>10. Children</h2>
+    <p>The app is not intended for children under 13 and I do not knowingly collect their data. If
+      you believe a child has used it, email me and I will delete the account.</p>
+
+    <h2>11. Not professional advice</h2>
+    <p>The life-expectancy figures, wealth scores, budget tools and AI output are for personal
+      reflection. They are not financial, medical, psychological or other professional advice.</p>
+
+    <h2>12. Changes to this policy</h2>
+    <p>If the app changes how it handles data, this page will be updated and the date at the top
+      changed.</p>
+
+    <h2>13. Contact</h2>
+    <p>Jonah Smith — <a href="mailto:jonah@yaffogroup.com">jonah@yaffogroup.com</a></p>
+  </main>
+  <footer>
+    <span>Jonah Smith</span>
+    <a href="mailto:jonah@yaffogroup.com">jonah@yaffogroup.com</a>
+    <a href="/privacy.html">Privacy policy</a>
+    <a href="/terms.html">Terms of use</a>
+    <a href="/">Back to the app</a>
+  </footer>
+</body>
+</html>

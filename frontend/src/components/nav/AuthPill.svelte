@@ -25,7 +25,7 @@
       <span class="avatar-fallback">{initial}</span>
     {/if}
     <span>{firstName}</span>
-    <button class="signout" on:click={signOut} title="Sign out">×</button>
+    <button class="signout" on:click={signOut} title="Sign out" aria-label="Sign out">×</button>
   </span>
 {/if}
 

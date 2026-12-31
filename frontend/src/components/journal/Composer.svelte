@@ -246,7 +246,7 @@
 
 <div class="journal-composer" class:editing={isExisting} bind:this={composerEl} data-tour="composer">
   <div class="composer-meta">
-    <input type="date" bind:value={dateInput} min={earliestDate} max={latestDate} class:invalid={dateBad} />
+    <input type="date" aria-label="Entry date" bind:value={dateInput} min={earliestDate} max={latestDate} class:invalid={dateBad} />
     {#if dateBad}<span class="field-error" role="alert">Pick a date within your lifetime.</span>{/if}
     <div class="week-info">
       <span class="age-tag">{ageStr}</span>
@@ -266,9 +266,9 @@
     <div class="composer-prompt">
       <span>💡</span>
       <span class="prompt-text">{promptText}</span>
-      <button type="button" class="reroll" title="New prompt" on:click={() => promptText = pickPrompt()}>🎲</button>
+      <button type="button" class="reroll" title="New prompt" aria-label="New prompt" on:click={() => promptText = pickPrompt()}>🎲</button>
       {#if $currentUser}
-        <button type="button" class="reroll" title="AI prompts for your stage" on:click={getAiPrompts} disabled={aiLoading}>
+        <button type="button" class="reroll" title="AI prompts for your stage" aria-label="AI prompts for your stage" on:click={getAiPrompts} disabled={aiLoading}>
           {aiLoading ? '…' : '✦'}
         </button>
       {/if}
@@ -284,6 +284,7 @@
 
   <textarea
     class="composer-textarea"
+    aria-label="Journal entry"
     placeholder="What's on your mind? What happened this week? Big things, small things — write what's true."
     maxlength={5000}
     bind:value={textValue}
@@ -298,7 +299,7 @@
       <input type="file" accept="image/*" on:change={onPhotoChange} />
     </label>
     {#if photo}
-      <img class="composer-photo-thumb" src={photo} alt="" />
+      <img class="composer-photo-thumb" src={photo} alt="Photo attached to this entry" />
       <button type="button" class="cancel-btn" on:click={removePhoto}>Remove photo</button>
     {/if}
   </div>
